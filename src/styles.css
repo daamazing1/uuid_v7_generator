@@ -1,0 +1,354 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f3ede3;
+  --bg-accent: #bfdad0;
+  --card: #fffaf3;
+  --text: #1f2a35;
+  --muted: #52606d;
+  --border: #dbcbbd;
+  --button: #1f6f78;
+  --button-text: #f5f2eb;
+  --input-bg: #fdf7ef;
+  --shadow: rgba(22, 32, 43, 0.18);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #10191f;
+    --bg-accent: #21424b;
+    --card: #162128;
+    --text: #eef3f6;
+    --muted: #b5c1ca;
+    --border: #2b3b45;
+    --button: #3cc1c7;
+    --button-text: #071014;
+    --input-bg: #121c22;
+    --shadow: rgba(0, 0, 0, 0.35);
+  }
+}
+
+:root[data-theme='light'] {
+  --bg: #f3ede3;
+  --bg-accent: #bfdad0;
+  --card: #fffaf3;
+  --text: #1f2a35;
+  --muted: #52606d;
+  --border: #dbcbbd;
+  --button: #1f6f78;
+  --button-text: #f5f2eb;
+  --input-bg: #fdf7ef;
+  --shadow: rgba(22, 32, 43, 0.18);
+}
+
+:root[data-theme='dark'] {
+  --bg: #10191f;
+  --bg-accent: #21424b;
+  --card: #162128;
+  --text: #eef3f6;
+  --muted: #b5c1ca;
+  --border: #2b3b45;
+  --button: #3cc1c7;
+  --button-text: #071014;
+  --input-bg: #121c22;
+  --shadow: rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, serif;
+  background:
+    radial-gradient(circle at top left, rgba(191, 218, 208, 0.45), transparent 60%),
+    radial-gradient(circle at 20% 20%, rgba(31, 111, 120, 0.15), transparent 50%),
+    linear-gradient(135deg, var(--bg) 0%, var(--bg-accent) 100%);
+  color: var(--text);
+}
+
+.page {
+  min-height: 100vh;
+  padding: 3rem 1.5rem;
+}
+
+.layout {
+  width: min(680px, 100%);
+  margin: 0 auto;
+}
+
+.app {
+  flex: 1 1 640px;
+  background: var(--card);
+  border-radius: 24px;
+  padding: 2.5rem;
+  box-shadow: 0 20px 60px var(--shadow);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.app__header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.app__eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.app__title {
+  margin: 0.4rem 0 0.3rem;
+  font-size: clamp(2rem, 3vw, 2.7rem);
+  font-family: "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande", sans-serif;
+}
+
+.app__subtitle {
+  margin: 0;
+  color: var(--muted);
+  max-width: 24rem;
+  line-height: 1.5;
+}
+
+.app__controls {
+  display: grid;
+  gap: 1rem;
+  min-width: 220px;
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.field span {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.field select,
+.field input {
+  appearance: none;
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--input-bg);
+  color: var(--text);
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 140px;
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--input-bg);
+  color: var(--text);
+  font-size: 0.95rem;
+  font-family: "Courier New", Courier, monospace;
+}
+
+.field--full input {
+  width: 100%;
+  font-family: "Courier New", Courier, monospace;
+}
+
+.app__body {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.generate {
+  border: none;
+  padding: 0.9rem 1.3rem;
+  border-radius: 999px;
+  background: var(--button);
+  color: var(--button-text);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 12px 30px rgba(31, 111, 120, 0.25);
+}
+
+.generate:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 18px 40px rgba(31, 111, 120, 0.3);
+}
+
+.generate:active {
+  transform: translateY(1px);
+}
+
+.panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  width: 360px;
+  max-width: 85vw;
+  min-width: 260px;
+  background: var(--card);
+  border-radius: 20px 0 0 20px;
+  border-left: 1px solid var(--border);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 20px 60px var(--shadow);
+  overflow: auto;
+  z-index: 10;
+}
+
+.panel__inner {
+  display: grid;
+  gap: 1.5rem;
+  padding: 3.2rem 2rem 2rem;
+}
+
+.panel__toggle {
+  position: absolute;
+  top: 1rem;
+  left: 0.8rem;
+  border: 1px solid var(--border);
+  background: var(--input-bg);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 0.3rem 0.6rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.panel__resize-handle {
+  position: absolute;
+  top: 0;
+  left: -6px;
+  width: 12px;
+  height: 100%;
+  cursor: col-resize;
+}
+
+.panel__resize-handle::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: var(--border);
+  opacity: 0.7;
+}
+
+.panel--collapsed {
+  width: 56px;
+  min-width: 56px;
+  max-width: none;
+  overflow: hidden;
+}
+
+.panel__toast {
+  background: rgba(255, 125, 102, 0.2);
+  color: var(--text);
+  border: 1px solid rgba(255, 125, 102, 0.5);
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.panel__header h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.panel__execute {
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  background: var(--button);
+  color: var(--button-text);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.panel__results h3 {
+  margin: 0 0 0.6rem;
+  font-size: 1.1rem;
+}
+
+.panel__table {
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.panel__table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.panel__table th,
+.panel__table td {
+  text-align: left;
+  padding: 0.6rem 0.7rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.panel__table th {
+  background: rgba(31, 111, 120, 0.12);
+  font-weight: 700;
+}
+
+.panel__table tr:last-child td {
+  border-bottom: none;
+}
+
+.panel__empty {
+  margin: 0;
+  color: var(--muted);
+  font-style: italic;
+}
+
+@media (max-width: 600px) {
+  .app {
+    padding: 2rem 1.5rem;
+  }
+
+  .app__controls {
+    width: 100%;
+  }
+}
+
+@media (max-width: 900px) {
+  .panel {
+    position: static;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    height: auto;
+    border-radius: 20px;
+    resize: vertical;
+  }
+}
